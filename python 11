@@ -1,0 +1,44 @@
+[25bcs140@mepcolinux ex11]$ls
+ex11.prn  finance.py  histogram.py  mypackage
+[25bcs140@mepcolinux ex11]$cat finance.py
+import numpy as np
+import matplotlib.pyplt as plt
+np.random.seed(10)
+daily_returns = np.random.normal(0.001, 0.02, 252)
+initial_price = 100
+stock_prices = initial_price * np.cumprod(1 + daily_returns)
+cumulative_returns = (stock_prices / initial_price) - 1
+average_return = np.mean(daily_returns)
+volatility = np.std(daily_returns)
+final_return = cumulative_returns[-1]
+print("Average Daily Return =", average_return)
+print("Volatility (Std Dev) =", volatility)
+print("Final Cumulative Return =", final_return)
+plt.plot(stock_prices)
+plt.xlabel("Trading Days")
+plt.ylabel("Stock Price")
+plt.title("Simulated Stock Price Movement")
+plt.grid(True)
+plt.show()
+plt.plot(cumulative_returns)
+plt.xlabel("Trading Days")
+plt.ylabel("Cumulative Return")
+plt.title("Cumulative Returns Over Time")
+plt.grid(True)
+plt.show()
+[25bcs140@mepcolinux ex11]$cat histogram.py
+import numpy as np
+import matplotlib.pyplot as plt
+data = np.random.normal(loc=50, scale=10, size=1000)
+mean_value = np.mean(data)
+median_value = np.median(data)
+std_deviation = np.std(data)
+print("Mean =", mean_value)
+print("Median =", median_value)
+print("Standard Deviation =", std_deviation)
+plt.hist(data, bins=30)
+plt.xlabel("Values")
+plt.ylabel("Frequency")
+plt.title("Histogram of Normal Distribution")
+plt.grid(True)
+plt.show()
